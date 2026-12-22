@@ -1,5 +1,5 @@
 (() => {
-  const pages = ['index.html','prompts.html','gacha.html','works.html','log.html','links.html','about.html'];
+  const pages = ['index.html','about.html','prompts.html','gacha.html','works.html','log.html','links.html','about.html'];
   const current = location.pathname.split('/').pop() || 'index.html';
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let direction = 1;
