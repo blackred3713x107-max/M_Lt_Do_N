@@ -192,3 +192,9 @@ main { animation: none; }
 /* publish tidy: about logo */
 .about-logo{display:block;width:100%;height:auto;border-radius:12px;margin:0 0 16px;background:#fff}
 :focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+
+/* header material set: transparent logo + dark cover */
+.brand-logo-link{width:min(100%,820px)}
+.brand-logo{max-height:190px}
+.about-logo{background:#171018}
+@media(max-width:520px){.brand-logo{max-height:150px}}
