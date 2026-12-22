@@ -15,9 +15,9 @@
 
 ## 現在の掲載内容
 
-- `prompts.html`：プロンプト1件（スマホの中から出てくるキャラクター）
+- `prompts.html`：プロンプト掲載ページ。現在は準備中です。
 - `gacha.html` と `gacha-*.html`：ガチャ3種の案内ページ。抽選の実処理は未実装です。
-- `works.html`、`log.html`、`links.html`：準備中ページです。内容ができたら各HTMLを編集して追加してください。
+- `works.html`、`log.html`、`links.html`、`prompts.html`：準備中ページです。内容ができたら各HTMLを編集して追加してください。
 
 ## ファイルの編集
 
