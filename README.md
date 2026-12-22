@@ -1,0 +1,31 @@
+# M_Lt_Do_N — MELT DOWN
+
+めるとの個人サイト。HTML・CSS・JavaScriptだけで動く GitHub Pages 用ファイルです。
+
+## GitHub Pages で公開する
+
+1. GitHubでリポジトリを作成します。
+2. このフォルダの**中身すべて**をリポジトリ直下へアップロードします。隠しファイル `.nojekyll` も含めてください。
+3. リポジトリの Settings → Pages を開きます。
+4. Build and deployment の Source を Deploy from a branch にします。
+5. Branch を main、フォルダを / (root) にして Save を押します。ブランチ名が違う場合はアップロード先を選んでください。
+6. Pages の画面に表示される公開URLを開きます。
+
+通常のプロジェクトサイトのURLは `https://ユーザー名.github.io/リポジトリ名/` です。
+
+## 現在の掲載内容
+
+- `prompts.html`：プロンプト1件（スマホの中から出てくるキャラクター）
+- `gacha.html` と `gacha-*.html`：ガチャ3種の案内ページ。抽選の実処理は未実装です。
+- `works.html`、`log.html`、`links.html`：準備中ページです。内容ができたら各HTMLを編集して追加してください。
+
+## ファイルの編集
+
+- `index.html` はホーム、`about.html` はサイトについてと利用ルール、`404.html` は見つからないページ用です。
+- プロンプトを追加するときは、`prompts.html` の既存の details 要素を複製してください。コピー用の id と data-copy は同じ値にし、各カードで重複しないようにしてください。
+- `site.css` は共通デザイン、`navigation.js` はページ切替時の横スライド、`theme.js` はライト／ダークテーマ切替です。
+- `images/` にロゴと画像があります。画像を変更するときは HTML の参照先も更新してください。
+
+リンクと画像は相対パスを使っています。リポジトリ名のあるURLでも動きます。
+テーマ設定はブラウザの localStorage に保存されます。コピー機能は HTTPS の Pages 上で利用できます。
+ホームの検索は、ホーム内の項目を照合します。
