@@ -15,14 +15,14 @@
 
 ## 現在の掲載内容
 
-- `prompts.html`：プロンプト掲載ページ。現在は準備中です。
+- `prompts.html`：プロンプトのカテゴリ一覧（衣装／構図／ChatGPT向け）。各カテゴリは `prompts-*.html` で、現在は準備中です。
 - `gacha.html` と `gacha-*.html`：ガチャ3種の案内ページ。抽選の実処理は未実装です。
 - `works.html`、`log.html`、`links.html`、`prompts.html`：準備中ページです。内容ができたら各HTMLを編集して追加してください。
 
 ## ファイルの編集
 
 - `index.html` はホーム、`about.html` はサイトについてと利用ルール、`404.html` は見つからないページ用です。
-- プロンプトを追加するときは、`prompts.html` の既存の details 要素を複製してください。コピー用の id と data-copy は同じ値にし、各カードで重複しないようにしてください。
+- プロンプトを追加するときは、カテゴリページ（`prompts-*.html`）にカードを追加してください。コピー用の id と data-copy は同じ値にし、各カードで重複しないようにしてください。
 - `site.css` は共通デザイン、`navigation.js` はページ切替時の横スライド、`theme.js` はライト／ダークテーマ切替です。
 - `images/` にヘッダー用透過ロゴ（`mltdon-header.webp`）、表紙・共有用画像（`og-cover.webp`）と画像があります。画像を変更するときは HTML の参照先も更新してください。
 
