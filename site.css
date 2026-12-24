@@ -198,3 +198,7 @@ main { animation: none; }
 .brand-logo{max-height:190px}
 .about-logo{background:#171018}
 @media(max-width:520px){.brand-logo{max-height:150px}}
+
+.tag-chip{cursor:pointer;color:inherit;font:inherit}.tag-chip.active{background:var(--pink);color:#fff;border-color:var(--pink)}
+
+.search-results{display:grid;gap:8px;margin-top:12px}.search-hit{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--paper)}.search-hit span{color:var(--muted);font-size:12px}
