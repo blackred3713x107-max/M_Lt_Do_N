@@ -204,3 +204,19 @@ main { animation: none; }
 .search-results{display:grid;gap:8px;margin-top:12px}.search-hit{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--paper)}.search-hit span{color:var(--muted);font-size:12px}
 
 .tag-chip{text-transform:none}
+
+.gacha-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.gacha-roll{border:0;cursor:pointer;font:inherit}
+.gacha-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.gacha-item{min-width:0;border:1.5px solid var(--line);border-radius:16px;background:var(--paper);padding:14px 16px}
+.gacha-item.locked{border-color:var(--pink);box-shadow:3px 4px 0 color-mix(in srgb,var(--pink) 45%,transparent)}
+.gacha-label{color:var(--hot);font-size:12px;letter-spacing:.14em;font-weight:800}
+.gacha-value{font-size:19px;font-weight:800;line-height:1.45;margin:6px 0 10px;min-height:28px}
+.gacha-lock{cursor:pointer;color:inherit;font:inherit}
+.gacha-item.locked .gacha-lock{background:var(--pink);color:#fff;border-color:var(--pink)}
+.gacha-prompt-box{position:relative}
+.gacha-prompt-box textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:12px 14px 44px;resize:vertical}
+.gacha-copy{margin-top:10px;margin-right:8px;cursor:pointer;color:inherit;font:inherit}
+
+.gacha-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.gacha-select{max-width:100%;min-width:0;flex:1 1 140px;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:var(--paper);color:var(--ink)}
