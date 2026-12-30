@@ -257,11 +257,11 @@
       if(name==='赤いテントウムシ') trait='red ladybug shell pattern';
       if(name==='黄色いテントウムシ') trait='yellow ladybug shell pattern';
       if(name==='黒いテントウムシ') trait='black ladybug shell pattern';
-      return {ja:'獣人（'+name+'）',en:'beastfolk, '+trait,race:'獣人'};
+      return {ja:'獣人（'+name+'）',en:'beastfolk, '+trait,race:'獣人',subInfo:{kind:'beast',subJa:name,colorJa:null}};
     }
     if(r.ja==='神'){
       var attr=pick(GOD_ATTR),cul=pick(GOD_CULTURE);
-      return {ja:'神（'+cul.ja+'・'+attr.ja+'の神）',en:attr.en+', '+cul.en,race:'神'};
+      return {ja:'神（'+cul.ja+'・'+attr.ja+'の神）',en:attr.en+', '+cul.en,race:'神',subInfo:{kind:'god',subJa:attr.ja,colorJa:cul.ja}};
     }
     var sub=subJa?r.subs.filter(function(x){return x[0]===subJa;})[0]:(r.subs.length?pick(r.subs):null);
     return {ja:sub?r.ja+'（'+sub[0]+'）':r.ja,en:sub?r.en+', '+sub[1]:r.en,race:r.ja,subInfo:r.subs.length?{kind:'race',entry:r,subJa:sub?sub[0]:null,colorJa:null}:null};
@@ -415,22 +415,7 @@
     if(key==='種族'){
       var out3=[];
       RACE_GROUPS.forEach(function(g){ g.races.forEach(function(r){
-        if(r.ja==='獣人'){
-          BEASTS.forEach(function(b){
-            var names=b[2].length?b[2]:[b[0]];
-            names.forEach(function(name){
-              var trait=b[1];
-              if(name==='赤いテントウムシ') trait='red ladybug shell pattern';
-              if(name==='黄色いテントウムシ') trait='yellow ladybug shell pattern';
-              if(name==='黒いテントウムシ') trait='black ladybug shell pattern';
-              out3.push({ja:'獣人（'+name+'）',en:'beastfolk, '+trait,race:'獣人'});
-            });
-          });
-        } else if(r.ja==='神'){
-          GOD_CULTURE.forEach(function(cul){ GOD_ATTR.forEach(function(attr){
-            out3.push({ja:'神（'+cul.ja+'・'+attr.ja+'の神）',en:attr.en+', '+cul.en,race:'神'});
-          }); });
-        } else out3.push({ja:r.ja,en:r.en,race:r.ja,raceEntry:r});
+        out3.push({ja:r.ja,en:r.en,race:r.ja,raceEntry:r});
       }); });
       return out3;
     }
@@ -506,7 +491,7 @@
         '世界観':GROUP_SIZES['世界観'],'系統':GROUP_SIZES['系統'],'雰囲気':[10,10,10,10,8],
         'モチーフ':GROUP_SIZES['モチーフ'],'服装':GROUP_SIZES['服装'],
         '目の特殊要素':[1,6,1,3,9],'髪の特殊要素':[1,4,5,4,2],'髪色':[9,9,8,6,8,4,9,10,8,1],'目の色':[5,7,4,5,5,3,8,9,7,1],
-        '種族':[1,4+beastCount,4,4,GOD_CULTURE.length*GOD_ATTR.length+5,8,5,5],
+        '種族':[1,5,4,4,6,8,5,5],
         '髪型':HAIR_GROUPS.map(function(g){return g.length;}),
         '特徴①':FEATURE_GROUPS.map(function(g){return g.length;}),
         '特徴②':FEATURE_GROUPS.map(function(g){return g.length;})};
@@ -564,7 +549,50 @@
           else if(info.kind==='race') state[k]=makeRace(info.entry,subJa);
           locked[k]=true; render();
         }
-        if(info.entry.subs&&info.entry.subs.length){
+        if(info.kind==='beast'){
+          var bsel=document.createElement('select');
+          bsel.className='gacha-select'; bsel.setAttribute('aria-label','獣人の動物を選択');
+          BEASTS.forEach(function(b){
+            var names=b[2].length?b[2]:[b[0]];
+            names.forEach(function(name){
+              var op=document.createElement('option'); op.value=name; op.textContent='動物：'+name;
+              if(name===info.subJa) op.selected=true;
+              bsel.appendChild(op);
+            });
+          });
+          bsel.addEventListener('change',function(){
+            var found=null;
+            BEASTS.forEach(function(b){ var names=b[2].length?b[2]:[b[0]]; if(names.indexOf(bsel.value)>=0) found=b; });
+            var trait=found[1];
+            if(bsel.value==='赤いテントウムシ') trait='red ladybug shell pattern';
+            if(bsel.value==='黄色いテントウムシ') trait='yellow ladybug shell pattern';
+            if(bsel.value==='黒いテントウムシ') trait='black ladybug shell pattern';
+            state[k]={ja:'獣人（'+bsel.value+'）',en:'beastfolk, '+trait,race:'獣人',subInfo:{kind:'beast',subJa:bsel.value,colorJa:null}};
+            locked[k]=true; render();
+          });
+          d.querySelector('.gacha-controls').appendChild(bsel);
+        }
+        if(info.kind==='god'){
+          [['属性',GOD_ATTR,info.subJa],['文化',GOD_CULTURE,info.colorJa]].forEach(function(cfg){
+            var gsel=document.createElement('select');
+            gsel.className='gacha-select'; gsel.setAttribute('aria-label','神の'+cfg[0]+'を選択');
+            cfg[1].forEach(function(x){
+              var op=document.createElement('option'); op.value=x.ja; op.textContent=cfg[0]+'：'+x.ja;
+              if(x.ja===cfg[2]) op.selected=true;
+              gsel.appendChild(op);
+            });
+            gsel.addEventListener('change',function(){
+              var attrJa=cfg[0]==='属性'?gsel.value:info.subJa;
+              var culJa=cfg[0]==='文化'?gsel.value:info.colorJa;
+              var attr=GOD_ATTR.filter(function(x){return x.ja===attrJa;})[0];
+              var cul=GOD_CULTURE.filter(function(x){return x.ja===culJa;})[0];
+              state[k]={ja:'神（'+cul.ja+'・'+attr.ja+'の神）',en:attr.en+', '+cul.en,race:'神',subInfo:{kind:'god',subJa:attr.ja,colorJa:cul.ja}};
+              locked[k]=true; render();
+            });
+            d.querySelector('.gacha-controls').appendChild(gsel);
+          });
+        }
+        if(info.entry&&info.entry.subs&&info.entry.subs.length){
           var ssel=document.createElement('select');
           ssel.className='gacha-select'; ssel.setAttribute('aria-label',k+'の内部候補を選択');
           info.entry.subs.forEach(function(sb){
@@ -576,7 +604,7 @@
           ssel.addEventListener('change',function(){ rebuild(ssel.value,info.colorJa); });
           d.querySelector('.gacha-controls').appendChild(ssel);
         }
-        if(info.colorJa){
+        if(info.colorJa&&info.kind!=='god'&&info.kind!=='beast'){
           var colorPool=info.kind==='feature'?FEATURE_COLORS:(info.kind==='hairSpecial'?POOLS['髪色']:POOLS['目の色']);
           var csel=document.createElement('select');
           csel.className='gacha-select'; csel.setAttribute('aria-label',k+'の色を選択');

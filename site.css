@@ -211,7 +211,7 @@ main { animation: none; }
 .gacha-item{min-width:0;border:1.5px solid var(--line);border-radius:16px;background:var(--paper);padding:14px 16px}
 .gacha-item.locked{border-color:var(--pink);box-shadow:3px 4px 0 color-mix(in srgb,var(--pink) 45%,transparent)}
 .gacha-label{color:var(--hot);font-size:12px;letter-spacing:.14em;font-weight:800}
-.gacha-value{font-size:19px;font-weight:800;line-height:1.45;margin:6px 0 10px;min-height:28px}
+.gacha-value{white-space:pre-line;font-size:19px;font-weight:800;line-height:1.45;margin:6px 0 10px;min-height:28px}
 .gacha-lock{cursor:pointer;color:inherit;font:inherit}
 .gacha-item.locked .gacha-lock{background:var(--pink);color:#fff;border-color:var(--pink)}
 .gacha-prompt-box{position:relative}
