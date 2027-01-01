@@ -283,8 +283,15 @@
     if(gi===3){ var len=pick(HAIR_LENGTHS); partsJa.push(len.ja); partsEn.push(len.en); }
     if(gi===4){ var len2=pick(HAIR_LENGTHS_ALL); partsJa.push(len2.ja); partsEn.push(len2.en); }
     partsJa.push(base.ja); partsEn.push(base.en);
-    var tex=pick(HAIR_TEXTURE); partsJa.push(tex.ja); partsEn.push(tex.en);
-    var b=null; if(gi!==4){ b=pick(BANGS); partsJa.push(b.ja); partsEn.push(b.en); }
+    var texPool=HAIR_TEXTURE;
+    if(base.ja==='ストレートロング') texPool=HAIR_TEXTURE.filter(function(x){return ['ストレート','ふんわり','さらさら'].indexOf(x.ja)>=0;});
+    if(base.ja==='ウェーブロング') texPool=HAIR_TEXTURE.filter(function(x){return ['ふんわり','ゆるいウェーブ','巻き髪','くせ毛'].indexOf(x.ja)>=0;});
+    var tex=pick(texPool); partsJa.push(tex.ja); partsEn.push(tex.en);
+    var bangsPool=BANGS;
+    if(state['髪の特殊要素']&&/^(メッシュ|ツートンカラー)・前髪/.test(state['髪の特殊要素'].ja)){
+      bangsPool=BANGS.filter(function(x){return ['前髪なし','オールバック','ポンパドール'].indexOf(x.ja)<0;});
+    }
+    var b=null; if(gi!==4){ b=pick(bangsPool); partsJa.push(b.ja); partsEn.push(b.en); }
     var dispJa=b?[b.ja].concat(partsJa.slice(0,partsJa.length-1)):partsJa; var dispEn=b?[b.en].concat(partsEn.slice(0,partsEn.length-1)):partsEn; return {ja:dispJa.join('・'),en:dispEn.join(', '),base:base.ja,texture:tex.ja,bangs:b?b.ja:null,partsJa:partsJa,partsEn:partsEn,texIndex:partsJa.length-(gi!==4?2:1),bangsIndex:gi!==4?partsJa.length-1:-1};
   }
   function drawHairstyle(){
