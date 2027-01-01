@@ -273,20 +273,20 @@
     [E('ミディアム','medium hair'),E('ボブ','bob cut'),E('ミディアムウルフ','medium wolf cut'),E('外ハネミディアム','medium hair with outward flicks'),E('レイヤーミディアム','medium layered hair'),E('ロブ','lob haircut'),E('姫カットミディアム','medium hime cut')],
     [E('セミロング','semi-long hair'),E('ロング','long hair'),E('スーパーロング','very long hair'),E('ロングウルフ','long wolf cut'),E('ウェーブロング','long wavy hair'),E('ストレートロング','long straight hair'),E('レイヤーロング','long layered hair'),E('姫カットロング','long hime cut')],
     [E('ポニーテール','ponytail'),E('ツインテール','twintails'),E('ハーフアップ','half updo'),E('お団子','hair bun'),E('ツインお団子','double buns'),E('サイドポニー','side ponytail'),E('ローポニー','low ponytail'),E('ハーフツイン','half twintails'),E('編み込み','braided hair'),E('三つ編み','braid'),E('片側三つ編み','side braid'),E('三つ編みお団子','braided bun'),E('編み込みハーフアップ','braided half updo')],
-    [E('オールバック','slicked back hair'),E('センターパート','center part'),E('斜め分け','side part'),E('ぱっつん前髪','blunt bangs'),E('シースルーバング','see-through bangs'),E('かき上げ前髪','swept-up bangs'),E('アシンメトリー前髪','asymmetrical bangs'),E('目元を覆う長い前髪','long bangs covering eyes'),E('前髪なし','no bangs')]
+    [E('セット髪','styled hair')]
   ];
   var HAIR_LENGTHS=[E('ミディアム','medium hair'),E('セミロング','semi-long hair'),E('ロング','long hair'),E('スーパーロング','very long hair')];
   var HAIR_LENGTHS_ALL=[E('ベリーショート','very short hair'),E('ショート','short hair')].concat(HAIR_LENGTHS);
   var HAIR_TEXTURE=[E('ストレート','straight hair'),E('ふんわり','fluffy hair'),E('ゆるいウェーブ','soft wavy hair'),E('巻き髪','curly hair'),E('くせ毛','wavy messy hair'),E('さらさら','silky hair')];
-  var BANGS=[E('ぱっつん','blunt bangs'),E('センター分け','center part'),E('斜め分け','side part'),E('シースルー','see-through bangs'),E('かき上げ','swept-up bangs'),E('左目を覆う','bangs covering left eye'),E('右目を覆う','bangs covering right eye'),E('前髪なし','no bangs')];
+  var BANGS=[E('ぱっつん','blunt bangs'),E('センター分け','center part'),E('斜め分け','side part'),E('シースルー','see-through bangs'),E('かき上げ','swept-up bangs'),E('左目を覆う','bangs covering left eye'),E('右目を覆う','bangs covering right eye'),E('アシンメトリー','asymmetrical bangs'),E('両目を覆う','bangs covering both eyes'),E('オールバック','slicked back hair'),E('ポンパドール','pompadour'),E('前髪なし','no bangs')];
   function makeHairstyle(gi,base){
     var partsJa=[],partsEn=[];
     if(gi===3){ var len=pick(HAIR_LENGTHS); partsJa.push(len.ja); partsEn.push(len.en); }
     if(gi===4){ var len2=pick(HAIR_LENGTHS_ALL); partsJa.push(len2.ja); partsEn.push(len2.en); }
     partsJa.push(base.ja); partsEn.push(base.en);
     var tex=pick(HAIR_TEXTURE); partsJa.push(tex.ja); partsEn.push(tex.en);
-    if(gi!==4){ var b=pick(BANGS); partsJa.push(b.ja); partsEn.push(b.en); }
-    return {ja:partsJa.join('・'),en:partsEn.join(', '),base:base.ja,texture:tex.ja,partsJa:partsJa,partsEn:partsEn,texIndex:partsJa.length-(gi!==4?2:1)};
+    var b=null; if(gi!==4){ b=pick(BANGS); partsJa.push(b.ja); partsEn.push(b.en); }
+    var dispJa=b?[b.ja].concat(partsJa.slice(0,partsJa.length-1)):partsJa; var dispEn=b?[b.en].concat(partsEn.slice(0,partsEn.length-1)):partsEn; return {ja:dispJa.join('・'),en:dispEn.join(', '),base:base.ja,texture:tex.ja,bangs:b?b.ja:null,partsJa:partsJa,partsEn:partsEn,texIndex:partsJa.length-(gi!==4?2:1),bangsIndex:gi!==4?partsJa.length-1:-1};
   }
   function drawHairstyle(){
     var gi=Math.floor(Math.random()*HAIR_GROUPS.length);
@@ -535,9 +535,27 @@
           var tx=HAIR_TEXTURE.filter(function(x){return x.ja===tsel.value;})[0];
           var s=state[k];
           s.partsJa[s.texIndex]=tx.ja; s.partsEn[s.texIndex]=tx.en; s.texture=tx.ja;
-          s.ja=s.partsJa.join('・'); s.en=s.partsEn.join(', ');
+          s.ja=(s.bangs?[s.partsJa[s.bangsIndex]].concat(s.partsJa.slice(0,s.bangsIndex)):s.partsJa).join('・'); s.en=(s.bangs?[s.partsEn[s.bangsIndex]].concat(s.partsEn.slice(0,s.bangsIndex)):s.partsEn).join(', ');
           locked[k]=true; render();
         });
+        if(state[k].bangs){
+          var bsel2=document.createElement('select');
+          bsel2.className='gacha-select'; bsel2.setAttribute('aria-label','前髪を選択');
+          BANGS.forEach(function(b){
+            var op=document.createElement('option');
+            op.value=b.ja; op.textContent='前髪：'+b.ja;
+            if(b.ja===state[k].bangs) op.selected=true;
+            bsel2.appendChild(op);
+          });
+          bsel2.addEventListener('change',function(){
+            var b=BANGS.filter(function(x){return x.ja===bsel2.value;})[0];
+            var s=state[k];
+            s.partsJa[s.bangsIndex]=b.ja; s.partsEn[s.bangsIndex]=b.en; s.bangs=b.ja;
+            s.ja=(s.bangs?[s.partsJa[s.bangsIndex]].concat(s.partsJa.slice(0,s.bangsIndex)):s.partsJa).join('・'); s.en=(s.bangs?[s.partsEn[s.bangsIndex]].concat(s.partsEn.slice(0,s.bangsIndex)):s.partsEn).join(', ');
+            locked[k]=true; render();
+          });
+          d.querySelector('.gacha-controls').insertBefore(bsel2,sel);
+        }
         d.querySelector('.gacha-controls').appendChild(tsel);
       }
       if(state[k]&&state[k].subInfo){
