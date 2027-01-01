@@ -272,8 +272,7 @@
     [E('ベリーショート','very short hair'),E('ショート','short hair'),E('ショートボブ','short bob'),E('ショートウルフ','short wolf cut'),E('マッシュ','mushroom cut'),E('ピクシーカット','pixie cut'),E('ショートレイヤー','short layered hair')],
     [E('ミディアム','medium hair'),E('ボブ','bob cut'),E('ミディアムウルフ','medium wolf cut'),E('外ハネミディアム','medium hair with outward flicks'),E('レイヤーミディアム','medium layered hair'),E('ロブ','lob haircut'),E('姫カットミディアム','medium hime cut')],
     [E('セミロング','semi-long hair'),E('ロング','long hair'),E('スーパーロング','very long hair'),E('ロングウルフ','long wolf cut'),E('ウェーブロング','long wavy hair'),E('ストレートロング','long straight hair'),E('レイヤーロング','long layered hair'),E('姫カットロング','long hime cut')],
-    [E('ポニーテール','ponytail'),E('ツインテール','twintails'),E('ハーフアップ','half updo'),E('お団子','hair bun'),E('ツインお団子','double buns'),E('サイドポニー','side ponytail'),E('ローポニー','low ponytail'),E('ハーフツイン','half twintails'),E('編み込み','braided hair'),E('三つ編み','braid'),E('片側三つ編み','side braid'),E('三つ編みお団子','braided bun'),E('編み込みハーフアップ','braided half updo')],
-    [E('セット髪','styled hair')]
+    [E('ポニーテール','ponytail'),E('ツインテール','twintails'),E('ハーフアップ','half updo'),E('お団子','hair bun'),E('ツインお団子','double buns'),E('サイドポニー','side ponytail'),E('ローポニー','low ponytail'),E('ハーフツイン','half twintails'),E('編み込み','braided hair'),E('三つ編み','braid'),E('片側三つ編み','side braid'),E('三つ編みお団子','braided bun'),E('編み込みハーフアップ','braided half updo')]
   ];
   var HAIR_LENGTHS=[E('ミディアム','medium hair'),E('セミロング','semi-long hair'),E('ロング','long hair'),E('スーパーロング','very long hair')];
   var HAIR_LENGTHS_ALL=[E('ベリーショート','very short hair'),E('ショート','short hair')].concat(HAIR_LENGTHS);
@@ -484,7 +483,7 @@
         '髪色':['モノトーン','茶系','金・黄色系','赤系','ピンク系','オレンジ系','緑系','青・水色系','紫系','特殊'],
         '目の色':['黒・灰系','茶系','金・黄系','赤系','ピンク系','オレンジ系','緑系','青系','紫系','特殊'],
         '種族':['人間','亜人','魔族','魔物','上位存在','怪異','不死・霊体','人工生命体'],
-        '髪型':['ショート系','ミディアム系','ロング系','結び髪系','前髪・セット系'],
+        '髪型':['ショート系','ミディアム系','ロング系','結び髪系'],
         '特徴①':['顔・肌','身体的特徴','装飾品','頭・髪の装飾','身につけるもの','特殊な質感・模様'],
         '特徴②':['顔・肌','身体的特徴','装飾品','頭・髪の装飾','身につけるもの','特殊な質感・模様']};
       var groupSizes={
