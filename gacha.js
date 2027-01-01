@@ -415,7 +415,7 @@
     if(POOLS[key]) return POOLS[key];
     if(key==='肌色') return SKIN_NORMAL.map(function(s){return {ja:s.ja,en:s.en,special:false};})
       .concat(SKIN_SPECIAL.map(function(s){return {ja:s.ja,en:s.en,special:true};}));
-    if(key==='特徴①'||key==='特徴②') return FEATURES.map(function(f){return {ja:f.ja,en:f.en,base:f.ja,feature:f};});
+    if(key==='特徴①'||key==='特徴②') return [{ja:'なし',en:'',base:'なし'}].concat(FEATURES.map(function(f){return {ja:f.ja,en:f.en,base:f.ja,feature:f};}));
     if(key==='髪の特殊要素') return [{ja:'なし',en:''}].concat(HAIR_SPECIAL.map(function(s){return {ja:s.ja,en:s.en,base:s.ja,hairSpecial:s};}));
     if(key==='目の特殊要素') return [{ja:'なし',en:''}].concat(EYE_SPECIAL.map(function(s){return {ja:s.ja,en:s.en,base:s.ja,eyeSpecial:s};}));
     if(key==='種族'){
@@ -491,16 +491,16 @@
         '目の色':['黒・灰系','茶系','金・黄系','赤系','ピンク系','オレンジ系','緑系','青系','紫系','特殊'],
         '種族':['人間','亜人','魔族','魔物','上位存在','怪異','不死・霊体','人工生命体'],
         '髪型':['ショート系','ミディアム系','ロング系','結び髪系'],
-        '特徴①':['顔・肌','身体的特徴','装飾品','頭・髪の装飾','身につけるもの','特殊な質感・模様'],
-        '特徴②':['顔・肌','身体的特徴','装飾品','頭・髪の装飾','身につけるもの','特殊な質感・模様']};
+        '特徴①':['なし','顔・肌','身体的特徴','装飾品','頭・髪の装飾','身につけるもの','特殊な質感・模様'],
+        '特徴②':['なし','顔・肌','身体的特徴','装飾品','頭・髪の装飾','身につけるもの','特殊な質感・模様']};
       var groupSizes={
         '世界観':GROUP_SIZES['世界観'],'系統':GROUP_SIZES['系統'],'雰囲気':[10,10,10,10,8],
         'モチーフ':GROUP_SIZES['モチーフ'],'服装':GROUP_SIZES['服装'],
         '目の特殊要素':[1,6,1,3,9],'髪の特殊要素':[1,4,5,4,2],'髪色':[9,9,8,6,8,4,9,10,8,1],'目の色':[5,7,4,5,5,3,8,9,7,1],
         '種族':[1,5,4,4,6,8,5,5],
         '髪型':HAIR_GROUPS.map(function(g){return g.length;}),
-        '特徴①':FEATURE_GROUPS.map(function(g){return g.length;}),
-        '特徴②':FEATURE_GROUPS.map(function(g){return g.length;})};
+        '特徴①':[1].concat(FEATURE_GROUPS.map(function(g){return g.length;})),
+        '特徴②':[1].concat(FEATURE_GROUPS.map(function(g){return g.length;}))};
       if(groupLabels[k]){
         var idx=0;
         groupLabels[k].forEach(function(label,gi){
